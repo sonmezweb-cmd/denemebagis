@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111C30"/><stop offset="1" stop-color="#1B2A4A"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A506B"/><stop offset="1" stop-color="#0B1220"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="680" cy="80" r="180" fill="#F28C1B" opacity="0.08"/>
+  <circle cx="80" cy="440" r="140" fill="#F28C1B" opacity="0.06"/>
+  <g transform="translate(120,160)">
+    <path d="M40 160 C60 120 90 100 150 92 L210 50 C240 28 280 20 330 20 L390 20 C440 20 470 40 500 70 L520 90 C560 96 590 110 605 130 C618 148 618 160 610 168 L560 172 A55 55 0 0 0 450 178 L210 178 A55 55 0 0 0 100 176 L48 172 C36 170 34 166 40 160 Z" fill="url(#body)" stroke="#F28C1B" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M225 55 L330 32 L330 88 L180 88 Z" fill="#0B1220" opacity="0.85"/>
+    <path d="M345 32 L390 32 C430 32 455 48 480 74 L488 84 L345 88 Z" fill="#0B1220" opacity="0.85"/>
+    <circle cx="155" cy="178" r="42" fill="#0B1220" stroke="#F5F7FA" stroke-width="6"/>
+    <circle cx="155" cy="178" r="16" fill="#F28C1B"/>
+    <circle cx="505" cy="178" r="42" fill="#0B1220" stroke="#F5F7FA" stroke-width="6"/>
+    <circle cx="505" cy="178" r="16" fill="#F28C1B"/>
+    <rect x="595" y="140" width="22" height="10" rx="5" fill="#F28C1B"/>
+  </g>
+  <text x="400" y="440" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#F5F7FA" letter-spacing="2">MERCEDES VITO</text>
+  <text x="400" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#F28C1B" letter-spacing="6">WIZEGO RENT A CAR</text>
+</svg>
