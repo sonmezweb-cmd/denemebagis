@@ -250,16 +250,13 @@ h1,h2,h3{font-weight:400}
   text-transform:none;letter-spacing:0;color:var(--gold);
   font-size:.92em;
 }
-/* split-text reveal */
+/* split-text reveal — Framer Motion canlandırır */
 .split .word{display:inline-block;overflow:hidden;vertical-align:top}
-.split .word>span{display:inline-block;transform:translateY(115%);transition:transform 1s var(--ease-ink)}
-.split.in-view .word>span{transform:none}
+.split .word>span{display:inline-block;transform:translateY(115%)}
 
-.reveal{opacity:0;transform:translateY(48px);transition:opacity 1s var(--ease-out),transform 1.1s var(--ease-out)}
-.reveal.in-view{opacity:1;transform:none}
-.reveal[data-delay="1"]{transition-delay:.12s}
-.reveal[data-delay="2"]{transition-delay:.24s}
-.reveal[data-delay="3"]{transition-delay:.36s}
+/* Framer Motion başlangıç durumları */
+.reveal{opacity:0;transform:translateY(48px)}
+[data-stagger]>*{opacity:0}
 
 /* ---------- Hero ---------- */
 .hero{
@@ -285,9 +282,8 @@ h1,h2,h3{font-weight:400}
   font-size:clamp(3.4rem,10.5vw,9rem);line-height:.95;letter-spacing:.01em;
 }
 .hero h1 .line{display:block;overflow:hidden}
-.hero h1 .line>span{display:block;transform:translateY(110%);transition:transform 1.2s var(--ease-ink)}
-body.is-ready .hero h1 .line>span{transform:none}
-body.is-ready .hero h1 .line:nth-child(2)>span{transition-delay:.12s}
+.hero h1 .line>span{display:block;transform:translateY(110%)}
+.hero__eyebrow,.hero__sub,.hero__cta,.hero__gorilla,.scroll-hint{opacity:0}
 .hero h1 .thin{color:transparent;-webkit-text-stroke:1.5px var(--bone)}
 .hero h1 .gold{color:var(--gold)}
 .hero__sub{
@@ -375,14 +371,12 @@ body.is-ready .hero h1 .line:nth-child(2)>span{transition-delay:.12s}
 .style-row{
   position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:2rem;align-items:center;
   padding:2.6rem 1rem;border-bottom:1px solid var(--line);cursor:pointer;overflow:hidden;
-  transition:padding .5s var(--ease-out);
 }
 .style-row::before{
   content:"";position:absolute;inset:0;background:var(--bg-3);
   transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease-ink);z-index:-1;
 }
 .style-row:hover::before{transform:scaleY(1)}
-.style-row:hover{padding-left:2.2rem}
 .style-row__num{font-family:var(--f-serif);font-style:italic;color:var(--gold);font-size:1.1rem;min-width:3ch}
 .style-row__name{
   font-family:var(--f-display);font-size:clamp(1.6rem,4vw,3rem);text-transform:uppercase;
@@ -415,17 +409,14 @@ body.is-ready .hero h1 .line:nth-child(2)>span{transition-delay:.12s}
 }
 .g-card__art{
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  transition:transform 1s var(--ease-out);
 }
-.g-card:hover .g-card__art{transform:scale(1.06)}
 .g-card__art svg{width:62%;opacity:.85}
 .g-card figcaption{
   position:absolute;left:0;right:0;bottom:0;padding:1rem 1.2rem;
   font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--bone);
   background:linear-gradient(transparent, rgba(10,15,11,.85));
-  transform:translateY(100%);transition:transform .6s var(--ease-ink);
+  opacity:0;transform:translateY(14px);
 }
-.g-card:hover figcaption{transform:none}
 .tone-a{background:linear-gradient(160deg,#14251a,#0c1410)}
 .tone-b{background:linear-gradient(200deg,#1b2a1e,#0a0f0b)}
 .tone-c{background:linear-gradient(140deg,#20331f,#0e1610)}
@@ -477,12 +468,16 @@ body.is-ready .hero h1 .line:nth-child(2)>span{transition-delay:.12s}
   position:fixed;right:1.6rem;bottom:1.6rem;z-index:110;width:52px;height:52px;border-radius:50%;
   border:1px solid rgba(200,168,107,.4);background:rgba(10,15,11,.7);backdrop-filter:blur(8px);
   color:var(--gold);cursor:pointer;display:grid;place-items:center;
-  opacity:0;transform:translateY(20px);pointer-events:none;
-  transition:opacity .5s,transform .5s var(--ease-out),background .4s;
+  opacity:0;translate:0 20px;pointer-events:none;
+  transition:opacity .5s,translate .5s var(--ease-out),background .4s;
 }
-.to-top.is-show{opacity:1;transform:none;pointer-events:auto}
+.to-top.is-show{opacity:1;translate:0 0;pointer-events:auto}
 .to-top:hover{background:var(--gold);color:var(--bg)}
 </style>
+<noscript><style>
+.reveal,[data-stagger]>*,.split .word>span,.hero h1 .line>span,
+.hero__eyebrow,.hero__sub,.hero__cta,.hero__gorilla,.scroll-hint,.g-card figcaption{opacity:1!important;transform:none!important}
+</style></noscript>
 </head>
 <body>
 
@@ -667,7 +662,7 @@ body.is-ready .hero h1 .line:nth-child(2)>span{transition-delay:.12s}
           vegan mürekkep seçenekleriyle çalışıyoruz. İlk çizgiden son iyileşme
           gününe kadar yanınızdayız.
         </p>
-        <div class="stats reveal" data-delay="2">
+        <div class="stats" data-stagger>
           <div class="stat"><b>10+</b><small>Yıl Deneyim</small></div>
           <div class="stat"><b>3K+</b><small>Tamamlanan İş</small></div>
           <div class="stat"><b>%100</b><small>Steril Ortam</small></div>
@@ -707,7 +702,7 @@ body.is-ready .hero h1 .line:nth-child(2)>span{transition-delay:.12s}
   <section class="section" id="stiller">
     <p class="kicker reveal">Uzmanlık</p>
     <h2 class="h-display split" style="margin-bottom:3.5rem">Stiller &amp; <span class="accent">imzalar</span></h2>
-    <div class="styles-list reveal" data-delay="1">
+    <div class="styles-list" data-stagger>
       <article class="style-row" data-hover>
         <span class="style-row__num">01</span>
         <h3 class="style-row__name">Realizm</h3>
@@ -740,28 +735,28 @@ body.is-ready .hero h1 .line:nth-child(2)>span{transition-delay:.12s}
   <section class="section gallery" id="galeri">
     <p class="kicker reveal">Portfolyo</p>
     <h2 class="h-display split" style="margin-bottom:4rem">Deriye işlenen <span class="accent">hikâyeler</span></h2>
-    <div class="gallery__grid">
-      <figure class="g-card tone-a reveal" data-hover>
+    <div class="gallery__grid" data-stagger>
+      <figure class="g-card tone-a" data-hover>
         <div class="g-card__art"><svg viewBox="0 0 240 240" style="color:#6f8f6a"><use href="#gorilla-mark"/></svg></div>
         <figcaption>Goril Portre · Realizm</figcaption>
       </figure>
-      <figure class="g-card tone-b reveal" data-delay="1" data-hover>
+      <figure class="g-card tone-b" data-hover>
         <div class="g-card__art"><svg viewBox="0 0 200 320" style="width:52%"><use href="#leaf-monstera"/></svg></div>
         <figcaption>Monstera · Botanik</figcaption>
       </figure>
-      <figure class="g-card tone-c reveal" data-delay="2" data-hover>
+      <figure class="g-card tone-c" data-hover>
         <div class="g-card__art"><svg viewBox="0 0 130 320" style="width:44%"><use href="#leaf-fern"/></svg></div>
         <figcaption>Eğrelti · Fine Line</figcaption>
       </figure>
-      <figure class="g-card tone-b reveal" data-hover>
+      <figure class="g-card tone-b" data-hover>
         <div class="g-card__art"><svg viewBox="0 0 240 320" style="width:58%"><use href="#leaf-palm"/></svg></div>
         <figcaption>Palmiye · Blackwork</figcaption>
       </figure>
-      <figure class="g-card tone-a reveal" data-delay="1" data-hover>
+      <figure class="g-card tone-a" data-hover>
         <div class="g-card__art"><svg viewBox="0 0 240 240" style="color:#c8a86b;width:70%"><use href="#gorilla-mark"/></svg></div>
         <figcaption>Amblem · İmza Serisi</figcaption>
       </figure>
-      <figure class="g-card tone-c reveal" data-delay="2" data-hover>
+      <figure class="g-card tone-c" data-hover>
         <div class="g-card__art"><svg viewBox="0 0 200 320" style="width:50%;transform:rotate(18deg)"><use href="#leaf-monstera"/></svg></div>
         <figcaption>Orman Kolu · Sleeve</figcaption>
       </figure>
@@ -782,20 +777,20 @@ body.is-ready .hero h1 .line:nth-child(2)>span{transition-delay:.12s}
       <div>
         <p class="kicker reveal">İletişim</p>
         <h2 class="h-display split">Ormana <span class="accent">hoş geldin</span></h2>
-        <div class="contact__info">
-          <div class="info-block reveal">
+        <div class="contact__info" data-stagger>
+          <div class="info-block">
             <small>Adres</small>
             <p>Side Mah. Liman Cad. No:1<br>Manavgat / Antalya</p>
           </div>
-          <div class="info-block reveal" data-delay="1">
+          <div class="info-block">
             <small>Telefon &amp; WhatsApp</small>
             <a href="tel:+905550000000" data-hover>+90 555 000 00 00</a>
           </div>
-          <div class="info-block reveal" data-delay="2">
+          <div class="info-block">
             <small>Instagram</small>
             <a href="https://www.instagram.com/gorillainktattoo" target="_blank" rel="noopener" data-hover>@gorillainktattoo</a>
           </div>
-          <div class="info-block reveal" data-delay="3">
+          <div class="info-block">
             <small>Çalışma Saatleri</small>
             <p>Her gün · 10:00 — 23:00</p>
           </div>
@@ -842,17 +837,14 @@ body.is-ready .hero h1 .line:nth-child(2)>span{transition-delay:.12s}
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Preloader ---------- */
-  window.addEventListener("load", () => {
-    setTimeout(() => {
-      $("#loader").classList.add("is-done");
-      document.body.classList.add("is-ready");
-    }, 500);
-  });
-  // Emniyet: load geç kalırsa yine aç
-  setTimeout(() => {
+  const siteReady = () => {
     $("#loader").classList.add("is-done");
     document.body.classList.add("is-ready");
-  }, 3500);
+    document.dispatchEvent(new Event("site:ready"));
+  };
+  window.addEventListener("load", () => setTimeout(siteReady, 500));
+  // Emniyet: load geç kalırsa yine aç
+  setTimeout(siteReady, 3500);
 
   /* ---------- Split-text: kelimeleri sar ---------- */
   $$(".split").forEach(el => {
@@ -875,16 +867,7 @@ body.is-ready .hero h1 .line:nth-child(2)>span{transition-delay:.12s}
       });
     };
     walk(el);
-    $$(".word > span", el).forEach((s, i) => s.style.transitionDelay = (i * 55) + "ms");
   });
-
-  /* ---------- Reveal on scroll ---------- */
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
-  $$(".reveal, .split").forEach(el => io.observe(el));
 
   /* ---------- Header ---------- */
   const head = $("#siteHead");
@@ -1047,18 +1030,126 @@ body.is-ready .hero h1 .line:nth-child(2)>span{transition-delay:.12s}
       el.addEventListener("mouseenter", () => ring.classList.add("is-hover"));
       el.addEventListener("mouseleave", () => ring.classList.remove("is-hover"));
     });
-    /* Manyetik çekim */
+  }
+})();
+</script>
+
+<script src="js/framer-motion.dom.js"></script>
+<script>
+/* ============================================================
+   FRAMER MOTION — animasyon katmanı
+   scroll tetiklemeli fade · sıralı görünme · yumuşak hover
+   ============================================================ */
+(() => {
+  "use strict";
+  const $  = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Kütüphane yüklenemezse hiçbir şey gizli kalmasın
+  const showAll = () => $$(
+    ".reveal, [data-stagger] > *, .split .word > span, .hero h1 .line > span," +
+    ".hero__eyebrow, .hero__sub, .hero__cta, .hero__gorilla, .scroll-hint"
+  ).forEach(el => { el.style.opacity = "1"; el.style.transform = "none"; });
+  if (!window.Motion) { showAll(); return; }
+
+  const { animate, inView, stagger, hover } = window.Motion;
+  const EASE_OUT = [.22, 1, .36, 1];
+  const EASE_INK = [.76, 0, .24, 1];
+  const D = t => reduced ? 0 : t;
+  const VIEW = { margin: "0px 0px -10% 0px" };
+
+  /* ---------- Hero giriş sekansı ---------- */
+  let introPlayed = false;
+  const heroIntro = () => {
+    if (introPlayed) return;
+    introPlayed = true;
+    const lines = $$(".hero h1 .line > span");
+    if (lines.length)
+      animate(lines, { y: ["110%", "0%"] },
+        { duration: D(1.2), delay: stagger(D(.12)), ease: EASE_INK });
+    const rest = [".hero__eyebrow", ".hero__sub", ".hero__cta", ".hero__gorilla"]
+      .map(s => $(s)).filter(Boolean);
+    if (rest.length)
+      animate(rest, { opacity: [0, 1], y: [26, 0] },
+        { duration: D(.9), delay: stagger(D(.13), { startDelay: D(.3) }), ease: EASE_OUT });
+    const hint = $(".scroll-hint");
+    if (hint) animate(hint, { opacity: [0, 1] }, { duration: D(1), delay: D(1) });
+  };
+  document.addEventListener("site:ready", heroIntro);
+  setTimeout(heroIntro, 4200); // emniyet
+
+  /* ---------- Scroll tetiklemeli fade (tek öğeler) ---------- */
+  $$(".reveal").forEach(el => {
+    inView(el, () => {
+      animate(el, { opacity: [0, 1], y: [48, 0] },
+        { duration: D(1), delay: D((+el.dataset.delay || 0) * .12), ease: EASE_OUT });
+    }, VIEW);
+  });
+
+  /* ---------- Sıralı görünme (stagger grupları) ---------- */
+  $$("[data-stagger]").forEach(group => {
+    const items = [...group.children];
+    if (!items.length) return;
+    inView(group, () => {
+      animate(items, { opacity: [0, 1], y: [40, 0] },
+        { duration: D(.85), delay: stagger(D(.12)), ease: EASE_OUT });
+    }, VIEW);
+  });
+
+  /* ---------- Split-text: kelime kelime görünme ---------- */
+  $$(".split").forEach(el => {
+    inView(el, () => {
+      const words = $$(".word > span", el);
+      if (words.length)
+        animate(words, { y: ["115%", "0%"] },
+          { duration: D(1), delay: stagger(D(.055)), ease: EASE_INK });
+    }, VIEW);
+  });
+
+  /* ---------- Yumuşak hover geçişleri ---------- */
+  if (!reduced && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    const spring = { type: "spring", stiffness: 300, damping: 24 };
+
+    /* Galeri kartları: görsel büyür, başlık belirir */
+    hover(".g-card", card => {
+      const art = $(".g-card__art", card);
+      const cap = $("figcaption", card);
+      if (art) animate(art, { scale: 1.07 }, { duration: .9, ease: EASE_OUT });
+      if (cap) animate(cap, { opacity: 1, y: 0 }, { duration: .5, ease: EASE_OUT });
+      return () => {
+        if (art) animate(art, { scale: 1 }, { duration: .7, ease: EASE_OUT });
+        if (cap) animate(cap, { opacity: 0, y: 14 }, { duration: .45, ease: EASE_OUT });
+      };
+    });
+
+    /* Stil satırları: numara + isim içeri kayar */
+    hover(".style-row", row => {
+      const parts = [$(".style-row__num", row), $(".style-row__name", row)].filter(Boolean);
+      animate(parts, { x: 20 }, { ...spring, delay: stagger(.05) });
+      return () => animate(parts, { x: 0 }, spring);
+    });
+
+    /* Başa dön butonu */
+    hover(".to-top", btn => {
+      animate(btn, { scale: 1.12 }, spring);
+      return () => animate(btn, { scale: 1 }, spring);
+    });
+
+    /* Manyetik butonlar: spring ile imlece çekilir */
     $$("[data-magnetic]").forEach(btn => {
+      btn.addEventListener("mouseenter", () => {
+        animate(btn, { scale: 1.04 }, { type: "spring", stiffness: 320, damping: 18 });
+      });
       btn.addEventListener("mousemove", e => {
         const r = btn.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width / 2) * 0.28;
-        const y = (e.clientY - r.top - r.height / 2) * 0.34;
-        btn.style.transform = `translate(${x}px,${y}px)`;
+        animate(btn, {
+          x: (e.clientX - r.left - r.width / 2) * .28,
+          y: (e.clientY - r.top - r.height / 2) * .34
+        }, { type: "spring", stiffness: 380, damping: 30, mass: .6 });
       });
       btn.addEventListener("mouseleave", () => {
-        btn.style.transition = "transform .6s cubic-bezier(.22,1,.36,1), color .5s, border-color .5s";
-        btn.style.transform = "";
-        setTimeout(() => btn.style.transition = "", 600);
+        animate(btn, { x: 0, y: 0, scale: 1 }, { type: "spring", stiffness: 240, damping: 20 });
       });
     });
   }
