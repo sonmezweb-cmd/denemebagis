@@ -28,6 +28,25 @@ $nav = [
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+<?= json_encode([
+    '@context' => 'https://schema.org',
+    '@type'    => 'AutoRental',
+    'name'     => $s['site_name'],
+    'slogan'   => $s['slogan'],
+    'telephone'=> $s['phone_link'],
+    'email'    => $s['email'],
+    'address'  => [
+        '@type' => 'PostalAddress',
+        'streetAddress'   => 'İçmeler Mah. Vema Yaşam Yeri C Blok No: 385',
+        'addressLocality' => 'Tuzla',
+        'addressRegion'   => 'İstanbul',
+        'addressCountry'  => 'TR',
+    ],
+    'sameAs' => [$s['instagram']],
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>
+
+</script>
 </head>
 <body>
 

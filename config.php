@@ -133,8 +133,8 @@ if ($firstRun) {
         ['Fiat Egea',       'Ekonomik',    'Dizel',  'Manuel',   2023, 5, 3, 1550, 'assets/img/car-egea.svg',    'Geniş bagajı ve dizel ekonomisiyle uzun yolların vazgeçilmezi. Aile yolculukları için konforlu ve güvenli.', 1, [1,2,3,4,9]],
         ['Toyota Corolla',  'Orta Sınıf',  'Hibrit', 'Otomatik', 2024, 5, 3, 2250, 'assets/img/car-corolla.svg', 'Hibrit motoruyla hem çevreci hem ekonomik. Otomatik vites konforu ve Toyota güvenilirliği bir arada.', 1, [1,2,3,4,5,8,12,9]],
         ['Volkswagen Passat','Üst Sınıf',  'Dizel',  'Otomatik', 2023, 5, 4, 3250, 'assets/img/car-passat.svg',  'Prestijli iş toplantılarınız ve VIP transferleriniz için üst sınıf konfor. Geniş iç hacim ve güçlü sürüş.', 1, [1,2,3,4,5,7,8,10,13,9]],
-        ['Renault Megane',  'Orta Sınıf',  'Benzin', 'Otomatik', 2024, 5, 3, 2050, 'assets/img/car-megane.svg',  'Modern tasarımı ve dolu donanımıyla konforlu bir sürüş deneyimi. Şehir içi ve şehirler arası dengeli seçim.', 0, [1,2,3,4,12,9]],
-        ['Mercedes Vito',   'Minivan',     'Dizel',  'Otomatik', 2023, 8, 6, 4750, 'assets/img/car-vito.svg',    '8+1 koltuğuyla kalabalık aileler, ekipler ve VIP transferler için. Kurumsal personel taşımacılığında da tercih edilir.', 0, [1,2,3,4,5,7,8,9]],
+        ['Renault Megane',  'Orta Sınıf',  'Benzin', 'Otomatik', 2024, 5, 3, 2050, 'assets/img/car-megane.svg',  'Modern tasarımı ve dolu donanımıyla konforlu bir sürüş deneyimi. Şehir içi ve şehirler arası dengeli seçim.', 1, [1,2,3,4,12,9]],
+        ['Mercedes Vito',   'Minivan',     'Dizel',  'Otomatik', 2023, 8, 6, 4750, 'assets/img/car-vito.svg',    '8+1 koltuğuyla kalabalık aileler, ekipler ve VIP transferler için. Kurumsal personel taşımacılığında da tercih edilir.', 1, [1,2,3,4,5,7,8,9]],
     ];
     $insV = $db->prepare('INSERT INTO vehicles (name, category, fuel, gearbox, year, seats, luggage, price_daily, image, description, featured) VALUES (?,?,?,?,?,?,?,?,?,?,?)');
     $insVF = $db->prepare('INSERT INTO vehicle_features (vehicle_id, feature_id) VALUES (?, ?)');

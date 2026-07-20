@@ -267,6 +267,42 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.2; }
 .stat-num, .stat-plus { font-family: var(--font-head); font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: var(--orange); }
 .stat p { color: rgba(245,247,250,.7); font-size: .9rem; margin-top: 4px; }
 
+/* ---------- Marka şeridi ---------- */
+.brand-strip {
+  background: var(--navy-900); overflow: hidden; padding: 22px 0;
+  border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.brand-track {
+  display: flex; align-items: center; gap: 34px; width: max-content;
+  animation: marquee 30s linear infinite;
+}
+.brand-strip:hover .brand-track { animation-play-state: paused; }
+.brand-track span {
+  font-family: var(--font-head); font-weight: 700; letter-spacing: 3px;
+  color: rgba(245,247,250,.35); font-size: 1.05rem; white-space: nowrap;
+}
+.brand-track i { color: var(--orange); font-style: normal; opacity: .6; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ---------- Müşteri yorumları ---------- */
+.testimonial-section { background: var(--bg-light); }
+.testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.testimonial-card {
+  background: #fff; border-radius: var(--radius); padding: 30px 28px;
+  box-shadow: 0 4px 20px rgba(11,18,32,.07); position: relative;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.testimonial-card:hover { transform: translateY(-6px); box-shadow: 0 18px 44px rgba(11,18,32,.14); }
+.testimonial-card::before {
+  content: '”'; position: absolute; top: 6px; right: 22px;
+  font-family: var(--font-head); font-size: 5rem; line-height: 1;
+  color: rgba(242,140,27,.16);
+}
+.stars { color: var(--orange); letter-spacing: 3px; margin-bottom: 14px; }
+.testimonial-card blockquote { font-size: .95rem; color: var(--navy-800); margin-bottom: 20px; }
+.testimonial-card figcaption { display: flex; flex-direction: column; border-top: 1px solid var(--gray-light); padding-top: 14px; }
+.testimonial-card figcaption span { font-size: .82rem; color: var(--gray); }
+
 /* ---------- Kurumsal band ---------- */
 .corporate-band { background: #fff; }
 .corporate-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; }
@@ -438,6 +474,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.2; }
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
   .vehicle-grid, .why-grid, .steps-grid, .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .testimonial-grid { grid-template-columns: 1fr; }
   .quick-book-form { grid-template-columns: 1fr 1fr; }
   .qb-submit { grid-column: span 2; justify-content: center; }
   .corporate-inner, .detail-grid, .about-grid, .mv-grid, .contact-grid { grid-template-columns: 1fr; }

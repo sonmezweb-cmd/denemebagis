@@ -146,6 +146,40 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 
+<!-- MARKA ŞERİDİ -->
+<div class="brand-strip" aria-hidden="true">
+  <div class="brand-track">
+    <?php for ($r = 0; $r < 2; $r++): foreach (['RENAULT', 'FIAT', 'TOYOTA', 'VOLKSWAGEN', 'MERCEDES-BENZ', 'HYUNDAI', 'PEUGEOT', 'FORD'] as $brand): ?>
+      <span><?= e($brand) ?></span><i>•</i>
+    <?php endforeach; endfor; ?>
+  </div>
+</div>
+
+<!-- MÜŞTERİ YORUMLARI -->
+<section class="section testimonial-section">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="section-kicker">Yorumlar</span>
+      <h2>Müşterilerimiz Ne Diyor?</h2>
+    </div>
+    <div class="testimonial-grid">
+      <?php
+      $testimonials = [
+          ['Emre K.', 'Bireysel Kiralama', 'Sabah aradım, öğlen araç kapımdaydı. Araç tertemizdi ve anlatılanın aynısıydı. Depozito iadesi de aynı gün yapıldı, tereddütsüz tavsiye ederim.'],
+          ['Selin A.', 'Kurumsal Müşteri', 'Şirketimizin 4 araçlık filosunu 1 yıldır WizeGo yönetiyor. Bakım ve sigorta derdimiz kalmadı; ikame araç sözü ne verildiyse o yapıldı.'],
+          ['Murat T.', 'Bireysel Kiralama', 'WhatsApp üzerinden 5 dakikada rezervasyon yaptım. Fiyatta sürpriz yok, sözleşme net. İstanbul’da bu kadar hızlısını görmedim.'],
+      ];
+      foreach ($testimonials as $i => [$tName, $tRole, $tText]): ?>
+      <figure class="testimonial-card" data-reveal data-reveal-delay="<?= $i * 100 ?>">
+        <div class="stars" aria-label="5 üzerinden 5 yıldız">★★★★★</div>
+        <blockquote>“<?= e($tText) ?>”</blockquote>
+        <figcaption><strong><?= e($tName) ?></strong><span><?= e($tRole) ?></span></figcaption>
+      </figure>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
 <!-- KURUMSAL BAND -->
 <section class="section corporate-band">
   <div class="container corporate-inner">
